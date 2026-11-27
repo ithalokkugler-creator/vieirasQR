@@ -1,0 +1,14 @@
+.next
+node_modules
+coverage
+package-lock.json
+next-env.d.ts
+# Documento de preparação do projeto: nunca reformatar
+preparacao-vieirasqr.md
+src/lib/database.types.ts
+supabase/.temp
+e2e/.resultados
+e2e/capturas
+playwright-report
+test-results
+.local

@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind 4: expõe os tokens como utilitários.
+ *   bg-page  bg-surface  bg-surface-2  text-fg  text-muted  border-line  border-line-strong
+ *   bg-primary text-on-primary  bg-primary-soft text-on-primary-soft  bg-danger text-on-danger
+ *   bg-warning text-on-warning  bg-state-new text-on-state-new ...
+ * "inline" faz o utilitário apontar direto para var(--token), então o tema vale em qualquer escopo.
+ */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-warning: var(--warning-bg);
+  --color-on-warning: var(--warning-text);
+  --color-state-new: var(--state-new);
+  --color-on-state-new: var(--on-state-new);
+  --color-state-prep: var(--state-prep);
+  --color-on-state-prep: var(--on-state-prep);
+  --color-state-attention: var(--state-attention);
+  --color-on-state-attention: var(--on-state-attention);
+  --color-state-delivered: var(--state-delivered);
+  --color-on-state-delivered: var(--on-state-delivered);
+  --color-state-late: var(--state-late);
+  --color-on-state-late: var(--on-state-late);
+  --color-state-call: var(--state-call);
+  --color-on-state-call: var(--on-state-call);
+
+  --font-sans:
+    var(--font-atkinson), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@theme {
+  /* Escala tipográfica (9.3), tudo em rem para respeitar a letra grande do aparelho */
+  --text-category: 1.5rem; /* título de categoria, 24 px */
+  --text-category--line-height: 1.2;
+  --text-category--font-weight: 800;
+  --text-item: 1.25rem; /* nome da bebida e preço, 20 px */
+  --text-item--line-height: 1.25;
+  --text-item--font-weight: 700;
+  --text-body: 1.125rem; /* corpo e botões, 18 px */
+  --text-body--line-height: 1.45;
+  --text-desc: 1rem; /* descrição, 16 px (menor texto permitido) */
+  --text-desc--line-height: 1.4;
+  --text-table: 2rem; /* número da mesa no painel, 32 px */
+  --text-table--line-height: 1.1;
+  --text-table--font-weight: 800;
+  --text-table-sm: 1.75rem; /* 28 px */
+  --text-table-sm--line-height: 1.1;
+  --text-table-sm--font-weight: 800;
+
+  /* Medidas (9.4). A grade de 4 px já é a do Tailwind (p-1 = 4 px). */
+  --spacing-btn: 3rem; /* botão comum e botões − / +, 48 px */
+  --spacing-btn-lg: 3.5rem; /* botão principal do cliente, 56 px */
+  --spacing-btn-xl: 4rem; /* botão principal do balcão, 64 px */
+  --spacing-bar: 4rem; /* barra do pedido, 64 px (mais a área segura) */
+  --spacing-photo: 6.5rem; /* foto no cartão da bebida, 104 px */
+  --spacing-photo-sm: 4.5rem; /* foto no detalhe do balcão, 72 px */
+  --radius-card: 14px;
+  --radius-control: 12px;
+  --container-client: 30rem; /* coluna do cliente, até 480 px */
+
+  /* Movimento (9.5). As durações ficam em tokens.css. */
+  --animate-counter-in: counter-in var(--dur-counter) var(--ease-out) both;
+  --animate-bar-up: slide-up var(--dur-bar) var(--ease-out) both;
+  --animate-total-bump: total-bump var(--dur-total) var(--ease-out);
+  --animate-sheet-up: slide-up var(--dur-sheet) var(--ease-out) both;
+  --animate-sheet-down: slide-down var(--dur-sheet) var(--ease-out) both;
+  --animate-fade-in: fade-in var(--dur-sheet) var(--ease-out) both;
+  --animate-fade-out: fade-out var(--dur-sheet) var(--ease-out) both;
+  --animate-draw-check: draw var(--dur-check) ease-out both;
+  --animate-step-pulse: step-pulse var(--dur-step) ease-out;
+  --animate-card-in: card-in var(--dur-card-in) var(--ease-out) both;
+  --animate-ring-pulse: ring-pulse var(--dur-ring) ease-out infinite;
+  --animate-stripe-pulse: stripe-pulse var(--dur-ring) ease-in-out infinite;
+  --animate-draw-guide: draw var(--dur-guide) ease-out both;
+  --animate-slide-in-right: slide-in-right var(--dur-sheet) var(--ease-out) both;
+
+  /* Os quadros-chave só descrevem o ponto de partida ("from"): sem animação, o elemento
+     já está no estado final. É isso que faz prefers-reduced-motion funcionar. */
+  @keyframes counter-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes total-bump {
+    50% {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes step-pulse {
+    50% {
+      transform: scale(1.15);
+    }
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes ring-pulse {
+    0% {
+      box-shadow:
+        0 0 0 3px var(--state-new),
+        0 0 0 3px color-mix(in srgb, var(--state-new) 55%, transparent);
+    }
+    100% {
+      box-shadow:
+        0 0 0 3px var(--state-new),
+        0 0 0 16px color-mix(in srgb, var(--state-new) 0%, transparent);
+    }
+  }
+  @keyframes stripe-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+@layer base {
+  /* Fundo e cor do texto explícitos: nada depende da recoloração automática do navegador. */
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  /* Foco visível em tudo que se foca por teclado, com contraste nos dois temas. */
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+/* Troca de tema do painel: sem transições durante a troca (o texto não pode ficar um instante sem
+   contraste com um fundo que ainda está "deslizando"). Ligada e desligada por seletor-tema.tsx. */
+.sem-transicoes *,
+.sem-transicoes *::before,
+.sem-transicoes *::after {
+  transition: none !important;
+}
+
+/* prefers-reduced-motion: troca imediata, sem animação (o anel da mesa fica fixo). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

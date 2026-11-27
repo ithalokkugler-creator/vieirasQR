@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vieirasqr-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "vieirasqr-previa",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "previa", "--", "--sem-navegador"],
+      "port": 3000
+    }
+  ]
+}

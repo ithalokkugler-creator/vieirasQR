@@ -1,0 +1,189 @@
+/*
+ * Tokens do design system do VieirasQR (preparação, seção 9).
+ *
+ * Três blocos com os mesmos nomes de variável:
+ *   1. :root                                  -> tema claro (padrão) + valores que não mudam
+ *   2. @media (prefers-color-scheme: dark)    -> tema escuro quando o sistema pede escuro
+ *   3. :root[data-theme="dark"]               -> tema escuro forçado (painel do balcão)
+ *
+ * Troca manual: o painel do balcão grava data-theme="light" ou "dark" no <html>
+ * (veja src/lib/theme.ts). Sem o atributo, vale a preferência do sistema.
+ * O cardápio do cliente nunca grava o atributo: segue sempre o sistema.
+ *
+ * Os blocos 2 e 3 precisam ficar idênticos. src/lib/design-tokens.test.ts confere isso,
+ * confere os hex contra a tabela da preparação e recalcula os contrastes (WCAG).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Tema claro (9.1) */
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f1f0ea;
+  --text: #1b1b18;
+  --text-muted: #55554e;
+  --border: #d6d5cc;
+  --border-strong: #8c8b82;
+  --primary: #0b6b50;
+  --on-primary: #ffffff;
+  --primary-soft: #ddf3ea;
+  --on-primary-soft: #0b6b50;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --warning-bg: #fff1cc;
+  --warning-text: #6b4400;
+
+  /* Estados no painel do balcão (9.1) */
+  --state-new: #c2410c;
+  --on-state-new: #ffffff;
+  --state-prep: #1d4ed8;
+  --on-state-prep: #ffffff;
+  --state-attention: #facc15;
+  --on-state-attention: #1b1b18;
+  --state-call: #6d28d9;
+  --on-state-call: #ffffff;
+  /* Entregue e atrasado reaproveitam primary e danger, nos dois temas */
+  --state-delivered: var(--primary);
+  --on-state-delivered: var(--on-primary);
+  --state-late: var(--danger);
+  --on-state-late: var(--on-danger);
+
+  /* Movimento (9.5) */
+  --dur-counter: 150ms;
+  --dur-bar: 200ms;
+  --dur-total: 180ms;
+  --dur-sheet: 220ms;
+  --dur-check: 400ms;
+  --dur-step: 600ms;
+  --dur-card-in: 250ms;
+  --dur-ring: 1200ms;
+  --dur-guide: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121210;
+    --surface: #1d1d1a;
+    --surface-2: #292925;
+    --text: #f4f3ee;
+    --text-muted: #b8b7ae;
+    --border: #3b3b36;
+    --border-strong: #7d7c74;
+    --primary: #3dd9a0;
+    --on-primary: #04261b;
+    --primary-soft: #12382c;
+    --on-primary-soft: #7ce8bf;
+    --danger: #ff8a80;
+    --on-danger: #3b0a06;
+    --warning-bg: #3a2e0a;
+    --warning-text: #ffd877;
+    --state-new: #fb923c;
+    --on-state-new: #1d1d1a;
+    --state-prep: #7aa2ff;
+    --on-state-prep: #1d1d1a;
+    --state-attention: #ffd877;
+    --on-state-attention: #1d1d1a;
+    --state-call: #b79cff;
+    --on-state-call: #1d1d1a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121210;
+  --surface: #1d1d1a;
+  --surface-2: #292925;
+  --text: #f4f3ee;
+  --text-muted: #b8b7ae;
+  --border: #3b3b36;
+  --border-strong: #7d7c74;
+  --primary: #3dd9a0;
+  --on-primary: #04261b;
+  --primary-soft: #12382c;
+  --on-primary-soft: #7ce8bf;
+  --danger: #ff8a80;
+  --on-danger: #3b0a06;
+  --warning-bg: #3a2e0a;
+  --warning-text: #ffd877;
+  --state-new: #fb923c;
+  --on-state-new: #1d1d1a;
+  --state-prep: #7aa2ff;
+  --on-state-prep: #1d1d1a;
+  --state-attention: #ffd877;
+  --on-state-attention: #1d1d1a;
+  --state-call: #b79cff;
+  --on-state-call: #1d1d1a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/*
+ * Prévia da gestão (G2): um pedaço da página em um tema FIXO, para mostrar o cartão da bebida como o
+ * cliente vê, em claro e em escuro lado a lado, qualquer que seja o tema do painel. Os valores são
+ * os mesmos dos blocos acima (src/lib/design-tokens.test.ts confere os dois).
+ */
+[data-tema-previa="claro"] {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f1f0ea;
+  --text: #1b1b18;
+  --text-muted: #55554e;
+  --border: #d6d5cc;
+  --border-strong: #8c8b82;
+  --primary: #0b6b50;
+  --on-primary: #ffffff;
+  --primary-soft: #ddf3ea;
+  --on-primary-soft: #0b6b50;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --warning-bg: #fff1cc;
+  --warning-text: #6b4400;
+  --state-new: #c2410c;
+  --on-state-new: #ffffff;
+  --state-prep: #1d4ed8;
+  --on-state-prep: #ffffff;
+  --state-attention: #facc15;
+  --on-state-attention: #1b1b18;
+  --state-call: #6d28d9;
+  --on-state-call: #ffffff;
+  --state-delivered: var(--primary);
+  --on-state-delivered: var(--on-primary);
+  --state-late: var(--danger);
+  --on-state-late: var(--on-danger);
+}
+
+[data-tema-previa="escuro"] {
+  color-scheme: dark;
+  --bg: #121210;
+  --surface: #1d1d1a;
+  --surface-2: #292925;
+  --text: #f4f3ee;
+  --text-muted: #b8b7ae;
+  --border: #3b3b36;
+  --border-strong: #7d7c74;
+  --primary: #3dd9a0;
+  --on-primary: #04261b;
+  --primary-soft: #12382c;
+  --on-primary-soft: #7ce8bf;
+  --danger: #ff8a80;
+  --on-danger: #3b0a06;
+  --warning-bg: #3a2e0a;
+  --warning-text: #ffd877;
+  --state-new: #fb923c;
+  --on-state-new: #1d1d1a;
+  --state-prep: #7aa2ff;
+  --on-state-prep: #1d1d1a;
+  --state-attention: #ffd877;
+  --on-state-attention: #1d1d1a;
+  --state-call: #b79cff;
+  --on-state-call: #1d1d1a;
+  --state-delivered: var(--primary);
+  --on-state-delivered: var(--on-primary);
+  --state-late: var(--danger);
+  --on-state-late: var(--on-danger);
+}
